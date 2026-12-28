@@ -1,0 +1,105 @@
+:root {
+  /* Surfaces */
+  --bg-canvas: #f6f7f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #eef1ee;
+
+  /* Borders */
+  --border-subtle: #dce2dc;
+  --border-strong: #bac4bc;
+
+  /* Text */
+  --text-primary: #141c18;
+  --text-secondary: #4b5952;
+  --text-muted: #6d7c74;
+
+  /* Brand & Accents */
+  --accent-primary: #156f4b;
+  --accent-primary-hover: #115a3c;
+  --accent-primary-foreground: #ffffff;
+  --accent-soft: #e6f4ed;
+  --accent-soft-text: #115a3c;
+
+  /* Semantic Statuses */
+  --status-optimal: #15803d;
+  --status-optimal-bg: #dcfce7;
+  --status-optimal-border: #bbf7d0;
+
+  --status-caution: #b45309;
+  --status-caution-bg: #fef3c7;
+  --status-caution-border: #fde68a;
+
+  --status-critical: #b91c1c;
+  --status-critical-bg: #fee2e2;
+  --status-critical-border: #fecaca;
+
+  --status-info: #0369a1;
+  --status-info-bg: #e0f2fe;
+  --status-info-border: #bae6fd;
+
+  /* Charts */
+  --chart-grid: #e2e8e4;
+  --chart-axis: #5d6b64;
+  --chart-moisture: #0284c7;
+  --chart-ph: #7c3aed;
+  --chart-ec: #d97706;
+  --chart-n: #15803d;
+  --chart-p: #c2410c;
+  --chart-k: #be185d;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Surfaces */
+  --bg-canvas: #0d1110;
+  --bg-surface: #151b19;
+  --bg-surface-elevated: #1c2421;
+  --bg-surface-muted: #1f2825;
+
+  /* Borders */
+  --border-subtle: #27332f;
+  --border-strong: #394a44;
+
+  /* Text */
+  --text-primary: #ecf2ee;
+  --text-secondary: #a4b5ac;
+  --text-muted: #74857d;
+
+  /* Brand & Accents */
+  --accent-primary: #34b37e;
+  --accent-primary-hover: #47c791;
+  --accent-primary-foreground: #091510;
+  --accent-soft: #132e23;
+  --accent-soft-text: #6ee7b7;
+
+  /* Semantic Statuses */
+  --status-optimal: #4ade80;
+  --status-optimal-bg: #122d1e;
+  --status-optimal-border: #1e4d33;
+
+  --status-caution: #fbbf24;
+  --status-caution-bg: #2e220d;
+  --status-caution-border: #523b14;
+
+  --status-critical: #f87171;
+  --status-critical-bg: #331517;
+  --status-critical-border: #5c2226;
+
+  --status-info: #38bdf8;
+  --status-info-bg: #0f2736;
+  --status-info-border: #18435c;
+
+  /* Charts */
+  --chart-grid: #26322e;
+  --chart-axis: #96a89f;
+  --chart-moisture: #38bdf8;
+  --chart-ph: #a78bfa;
+  --chart-ec: #fbbf24;
+  --chart-n: #4ade80;
+  --chart-p: #fb923c;
+  --chart-k: #f472b6;
+
+  color-scheme: dark;
+}

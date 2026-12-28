@@ -1,0 +1,108 @@
+import type { AlertRule } from '../types/alert';
+
+export const DEFAULT_ALERT_RULES: AlertRule[] = [
+  {
+    id: 'rule-moisture-low',
+    parameter: 'moisture',
+    condition: 'below',
+    threshold: 20,
+    severity: 'warning',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Low Soil Moisture (Illustrative)',
+    explanationTemplate:
+      'Simulated moisture dropped below 20% VWC, indicating dry root-zone conditions in typical porous soils.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-moisture-high',
+    parameter: 'moisture',
+    condition: 'above',
+    threshold: 65,
+    severity: 'warning',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Excess Moisture / Saturation Risk (Illustrative)',
+    explanationTemplate:
+      'Simulated moisture exceeded 65% VWC, suggesting saturation, reduced root aeration, and heightened monsoon leaching risk.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-ph-acidic',
+    parameter: 'ph',
+    condition: 'below',
+    threshold: 5.0,
+    severity: 'critical',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Strongly Acidic Soil pH (Illustrative)',
+    explanationTemplate:
+      'Simulated pH fell below 5.0. In Dakshina Kannada laterites, strong acidity increases Al/Fe phosphorus fixation and warrants lab buffer-pH testing.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-ph-alkaline',
+    parameter: 'ph',
+    condition: 'above',
+    threshold: 7.5,
+    severity: 'warning',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Alkaline Soil pH (Illustrative)',
+    explanationTemplate:
+      'Simulated pH exceeded 7.5, which can reduce availability of micronutrients such as iron, zinc, and phosphorus.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-ec-high',
+    parameter: 'ec',
+    condition: 'above',
+    threshold: 2.0,
+    severity: 'critical',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Elevated Salinity / EC (Illustrative)',
+    explanationTemplate:
+      'Simulated EC exceeded 2.0 dS/m, indicating high soluble ion concentration that may cause osmotic stress, especially under low moisture.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-n-low',
+    parameter: 'n',
+    condition: 'below',
+    threshold: 45,
+    severity: 'info',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Low Illustrative Nitrogen (N)',
+    explanationTemplate:
+      'Simulated Nitrogen is below 45 mg/kg (illustrative). Confirm with laboratory testing before planning nutrient management.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-p-low',
+    parameter: 'p',
+    condition: 'below',
+    threshold: 15,
+    severity: 'info',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Low Illustrative Phosphorus (P)',
+    explanationTemplate:
+      'Simulated Phosphorus is below 15 mg/kg (illustrative). Check soil pH for potential Fe/Al fixation and verify via lab Bray-1/Olsen test.',
+    isIllustrativeDefault: true,
+  },
+  {
+    id: 'rule-k-low',
+    parameter: 'k',
+    condition: 'below',
+    threshold: 60,
+    severity: 'info',
+    enabled: true,
+    cooldownMinutes: 15,
+    label: 'Low Illustrative Potassium (K)',
+    explanationTemplate:
+      'Simulated Potassium is below 60 mg/kg (illustrative), which can occur after heavy monsoon leaching in lateritic soils.',
+    isIllustrativeDefault: true,
+  },
+];
