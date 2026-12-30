@@ -22,7 +22,12 @@ export function StatusPill({
   const Icon = cfg.icon;
   return (
     <Badge variant={cfg.variant}>
-      <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+      <Icon
+        className={`h-3 w-3 shrink-0 ${
+          status === 'critical' ? '' : 'text-[var(--icon-accent)]'
+        }`}
+        aria-hidden="true"
+      />
       <span>{label}</span>
     </Badge>
   );

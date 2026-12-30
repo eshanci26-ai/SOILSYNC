@@ -1,4 +1,12 @@
-import { Lightbulb } from 'lucide-react';
+import {
+  CheckCircle2,
+  Droplets,
+  FlaskConical,
+  Leaf,
+  Lightbulb,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { generateRecommendations } from '../domain/recommendationEngine';
 import { analyzeSoilParameters } from '../domain/soilAnalyzer';
@@ -23,6 +31,14 @@ const PRIORITY_VARIANT: Record<'high' | 'medium' | 'info', BadgeVariant> = {
   high: 'critical',
   medium: 'caution',
   info: 'info',
+};
+
+const CATEGORY_ICONS: Record<RecommendationCategory, LucideIcon> = {
+  irrigation: Droplets,
+  acidity: FlaskConical,
+  nutrients: Leaf,
+  salinity: Zap,
+  verification: CheckCircle2,
 };
 
 export function RecommendationsPage() {
@@ -81,41 +97,50 @@ export function RecommendationsPage() {
       </div>
 
       <div className="space-y-3.5">
-        {filtered.map((rec) => (
-          <Card
-            key={rec.id}
-            title={rec.title}
-            action={
-              <div className="flex items-center gap-1.5">
-                <Badge variant="neutral">{rec.category}</Badge>
-                <Badge variant={PRIORITY_VARIANT[rec.priority]}>
-                  {rec.priority} priority
-                </Badge>
-              </div>
-            }
-          >
-            <div className="space-y-3 text-xs">
-              <p className="text-sm leading-relaxed text-text-primary">
-                {rec.guidance}
-              </p>
+        {filtered.map((rec) => {
+          const CategoryIcon = CATEGORY_ICONS[rec.category];
+          return (
+            <Card
+              key={rec.id}
+              title={rec.title}
+              action={
+                <div className="flex items-center gap-1.5">
+                  <Badge variant="neutral">
+                    <CategoryIcon
+                      className="h-3 w-3 text-[var(--icon-accent)]"
+                      aria-hidden="true"
+                    />
+                    <span>{rec.category}</span>
+                  </Badge>
+                  <Badge variant={PRIORITY_VARIANT[rec.priority]}>
+                    {rec.priority} priority
+                  </Badge>
+                </div>
+              }
+            >
+              <div className="space-y-3 text-xs">
+                <p className="text-sm leading-relaxed text-text-primary">
+                  {rec.guidance}
+                </p>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div className="rounded-lg border border-border-subtle bg-surface-muted/40 p-2.5">
-                  <span className="block font-semibold text-text-secondary">
-                    Why This Appeared
-                  </span>
-                  <p className="mt-0.5 text-text-primary">{rec.whyTriggered}</p>
-                </div>
-                <div className="rounded-lg border border-border-subtle bg-surface-muted/40 p-2.5">
-                  <span className="block font-semibold text-text-secondary">
-                    Scope &amp; Limitations
-                  </span>
-                  <p className="mt-0.5 text-text-secondary">{rec.limitationNote}</p>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-lg border border-border-subtle bg-surface-muted/40 p-2.5">
+                    <span className="block font-semibold text-text-secondary">
+                      Why This Appeared
+                    </span>
+                    <p className="mt-0.5 text-text-primary">{rec.whyTriggered}</p>
+                  </div>
+                  <div className="rounded-lg border border-border-subtle bg-surface-muted/40 p-2.5">
+                    <span className="block font-semibold text-text-secondary">
+                      Scope &amp; Limitations
+                    </span>
+                    <p className="mt-0.5 text-text-secondary">{rec.limitationNote}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </Card>
-        ))}
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

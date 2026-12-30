@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useInteractiveSurface } from '../../hooks/useInteractiveSurface';
 
 interface SliderControlProps {
   label: string;
@@ -24,10 +25,19 @@ export function SliderControl({
   onChange,
 }: SliderControlProps) {
   const id = useId();
+  const { ref, pointerProps } = useInteractiveSurface<HTMLDivElement>({
+    tilt: true,
+    liftPx: 2,
+    maxTiltDeg: 2,
+  });
 
   return (
-    <div className="space-y-2 rounded-xl border border-border-subtle bg-surface-muted/35 p-3.5">
-      <div className="flex items-center justify-between gap-2">
+    <div
+      ref={ref}
+      {...pointerProps}
+      className="interactive-surface space-y-2 rounded-xl border border-border-subtle bg-surface-muted/35 p-3.5"
+    >
+      <div className="relative z-[2] flex items-center justify-between gap-2">
         <label htmlFor={id} className="text-xs font-semibold text-text-primary">
           {label}
         </label>
@@ -62,10 +72,10 @@ export function SliderControl({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ accentColor }}
-        className="h-2 w-full cursor-pointer rounded-lg bg-surface-muted"
+        className="relative z-[2] h-2 w-full cursor-pointer rounded-lg bg-surface-muted"
       />
 
-      <div className="flex justify-between text-[10px] text-text-muted tabular-nums">
+      <div className="relative z-[2] flex justify-between text-[10px] text-text-muted tabular-nums">
         <span>
           {min} {unit}
         </span>

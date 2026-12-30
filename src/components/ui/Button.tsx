@@ -11,13 +11,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-accent-foreground border-transparent hover:bg-accent-hover',
+    'button-04 border-border-strong',
   secondary:
-    'bg-surface-muted text-text-primary border-border-subtle hover:border-border-strong',
+    'button-04 border-border-subtle',
   ghost:
-    'bg-transparent text-text-secondary border-transparent hover:bg-surface-muted hover:text-text-primary',
+    'bg-transparent text-text-secondary border-transparent hover:bg-surface-muted hover:text-text-primary transition-colors',
   danger:
-    'bg-[var(--status-critical-bg)] text-[var(--status-critical)] border-[var(--status-critical-border)] hover:opacity-90',
+    'bg-[var(--status-critical-bg)] text-[var(--status-critical)] border-[var(--status-critical-border)] hover:opacity-90 transition-colors',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -33,13 +33,21 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
+  const isAnimatedFill = variant === 'primary' || variant === 'secondary';
+
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg border font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-lg border font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
-      {children}
+      {isAnimatedFill ? (
+        <span className="span-wrapper">
+          <span className="span-text">{children}</span>
+        </span>
+      ) : (
+        children
+      )}
     </button>
   );
 }

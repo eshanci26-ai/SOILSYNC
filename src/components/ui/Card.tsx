@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useInteractiveSurface } from '../../hooks/useInteractiveSurface';
 
 interface CardProps {
   title?: string;
@@ -15,12 +16,19 @@ export function Card({
   children,
   className = '',
 }: CardProps) {
+  const { ref, pointerProps } = useInteractiveSurface<HTMLElement>({
+    tilt: false,
+    liftPx: 2,
+  });
+
   return (
     <section
-      className={`rounded-xl border border-border-subtle bg-surface p-4 sm:p-5 ${className}`}
+      ref={ref}
+      {...pointerProps}
+      className={`interactive-surface rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6 ${className}`}
     >
       {(title || subtitle || action) && (
-        <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <header className="relative z-[2] mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             {title && (
               <h2 className="text-base font-semibold tracking-tight text-text-primary">
@@ -34,7 +42,7 @@ export function Card({
           {action && <div className="shrink-0">{action}</div>}
         </header>
       )}
-      {children}
+      <div className="relative z-[2]">{children}</div>
     </section>
   );
 }

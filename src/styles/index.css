@@ -44,3 +44,123 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Animated Deep Black -> Soft Green Color-Fill Button (.button-04) */
+.button-04 {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.button-04::before,
+.button-04::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+  pointer-events: none;
+}
+
+/* Deep Black base layer */
+.button-04::before {
+  z-index: -2;
+  background-color: #171a18;
+  transform: scale(1);
+}
+
+/* Soft Green fill layer sliding up from bottom */
+.button-04::after {
+  z-index: -1;
+  background-color: #a8c5ad;
+  transform: translateY(105%);
+}
+
+.button-04 .span-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.button-04 .span-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  transform: translateY(0);
+  text-shadow: 0 -1.6em 0 #171a18;
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-04:not(:disabled):hover::before {
+    transform: scale(0.9);
+  }
+
+  .button-04:not(:disabled):hover::after {
+    transform: translateY(0);
+  }
+
+  .button-04:not(:disabled):hover .span-text {
+    transform: translateY(1.6em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-nav-animate,
+  .cursor-lens-layer {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .button-04::before,
+  .button-04::after,
+  .button-04 .span-text {
+    transition: none !important;
+  }
+
+  .interactive-surface,
+  .interactive-surface::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Shared Mouse-Responsive Surface Highlight & Lift */
+.interactive-surface {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--surface-opacity, 0);
+  background: radial-gradient(
+    280px circle at var(--surface-mx, 50%) var(--surface-my, 50%),
+    var(--lens-spotlight-core),
+    transparent 72%
+  );
+  transition: opacity 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-surface:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 24px -12px rgba(23, 26, 24, 0.22);
+  }
+}

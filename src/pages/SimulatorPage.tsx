@@ -23,6 +23,7 @@ import { Banner } from '../components/ui/Banner';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
+import { InteractiveSurface } from '../components/ui/InteractiveSurface';
 import { Select } from '../components/ui/Select';
 import { SliderControl } from '../components/ui/SliderControl';
 import { useSoilSync } from '../state/SoilSyncContext';
@@ -173,36 +174,40 @@ export function SimulatorPage() {
               {SOIL_PRESETS.map((preset) => {
                 const isSelected = simulationConfig.activePresetId === preset.id;
                 return (
-                  <button
+                  <InteractiveSurface
                     key={preset.id}
-                    type="button"
-                    onClick={() =>
-                      dispatch({
-                        type: 'APPLY_PRESET',
-                        presetId: preset.id,
-                        parameters: preset.parameters,
-                        scenario: preset.suggestedScenario,
-                      })
-                    }
-                    className={`rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                    className={`rounded-xl border transition-colors ${
                       isSelected
                         ? 'border-accent bg-accent-soft/60'
-                        : 'border-border-subtle bg-surface-muted/30 hover:border-border-strong'
+                        : 'border-border-subtle bg-surface-muted/30'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-semibold text-text-primary">
-                        {preset.name}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        dispatch({
+                          type: 'APPLY_PRESET',
+                          presetId: preset.id,
+                          parameters: preset.parameters,
+                          scenario: preset.suggestedScenario,
+                        })
+                      }
+                      className="relative z-[2] w-full p-3 text-left focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-xs font-semibold text-text-primary">
+                          {preset.name}
+                        </p>
+                        {isSelected && <Badge variant="optimal">Loaded</Badge>}
+                      </div>
+                      <p className="mt-0.5 text-[11px] font-medium text-accent">
+                        {preset.regionContext}
                       </p>
-                      {isSelected && <Badge variant="optimal">Loaded</Badge>}
-                    </div>
-                    <p className="mt-0.5 text-[11px] font-medium text-accent">
-                      {preset.regionContext}
-                    </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-text-secondary">
-                      {preset.description}
-                    </p>
-                  </button>
+                      <p className="mt-1 text-[11px] leading-relaxed text-text-secondary">
+                        {preset.description}
+                      </p>
+                    </button>
+                  </InteractiveSurface>
                 );
               })}
             </div>
@@ -216,7 +221,7 @@ export function SimulatorPage() {
             subtitle="Virtual sampling loop and drift behavior"
             action={
               <Badge variant={isSampling ? 'optimal' : 'neutral'}>
-                <Radio className="h-3 w-3" aria-hidden="true" />
+                <Radio className="h-3 w-3 text-[var(--icon-accent)]" aria-hidden="true" />
                 <span>
                   {simulationConfig.deviceHealth === 'calibrating-sim'
                     ? 'Calibrating (Sim)'

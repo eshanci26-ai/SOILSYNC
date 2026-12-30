@@ -9,6 +9,7 @@ import { Badge } from '../components/ui/Badge';
 import { Banner } from '../components/ui/Banner';
 import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
+import { InteractiveSurface } from '../components/ui/InteractiveSurface';
 import { useSoilSync } from '../state/SoilSyncContext';
 
 export function AnalysisPage() {
@@ -103,7 +104,7 @@ export function AnalysisPage() {
       >
         {analysis.crossInsights.length === 0 ? (
           <div className="flex items-center gap-2.5 rounded-lg bg-surface-muted/50 px-3 py-3 text-xs text-text-secondary">
-            <Info className="h-4 w-4 text-text-muted" aria-hidden="true" />
+            <Info className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />
             <span>
               No combined cross-parameter stress patterns (such as acidity-induced P
               fixation or high-moisture leaching) are triggered for the current values.
@@ -112,13 +113,13 @@ export function AnalysisPage() {
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {analysis.crossInsights.map((insight) => (
-              <div
+              <InteractiveSurface
                 key={insight.id}
                 className="rounded-xl border border-border-subtle bg-surface-muted/35 p-3.5"
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="relative z-[2] flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <GitCompare className="h-4 w-4 text-accent" aria-hidden="true" />
+                    <GitCompare className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />
                     <h3 className="text-sm font-semibold text-text-primary">
                       {insight.title}
                     </h3>
@@ -135,13 +136,13 @@ export function AnalysisPage() {
                     {insight.severity}
                   </Badge>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+                <p className="relative z-[2] mt-2 text-xs leading-relaxed text-text-secondary">
                   {insight.explanation}
                 </p>
-                <p className="mt-2 rounded-md bg-surface px-2.5 py-1.5 font-mono text-[11px] text-text-muted">
+                <p className="relative z-[2] mt-2 rounded-md bg-surface px-2.5 py-1.5 font-mono text-[11px] text-text-muted">
                   Trigger: {insight.whyTriggered}
                 </p>
-              </div>
+              </InteractiveSurface>
             ))}
           </div>
         )}
