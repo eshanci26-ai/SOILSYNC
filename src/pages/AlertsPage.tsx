@@ -160,6 +160,7 @@ export function AlertsPage() {
           <Card
             title="Live Sampling Alert Evaluation"
             subtitle="Control whether live simulator ticks can also trigger alerts (with cooldown protection)."
+            action={<Bell className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />}
           >
             <label className="flex cursor-pointer items-center justify-between text-xs">
               <span className="text-text-secondary">

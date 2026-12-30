@@ -171,8 +171,8 @@ export function FieldsPage() {
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     {isActive ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-accent">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-text-primary">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--icon-accent)]" aria-hidden="true" />
                         Selected Field
                       </span>
                     ) : (

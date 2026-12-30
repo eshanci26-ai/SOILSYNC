@@ -232,7 +232,7 @@ export function HistoryPage() {
       <Card
         title="Reading Comparison"
         subtitle="Compare any two saved readings to inspect changes over time"
-        action={<GitCompare className="h-4 w-4 text-text-muted" aria-hidden="true" />}
+        action={<GitCompare className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />}
       >
         {filteredReadings.length < 2 ? (
           <p className="text-xs text-text-muted">

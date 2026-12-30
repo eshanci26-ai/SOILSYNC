@@ -39,7 +39,12 @@ export function Banner({
       className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border px-4 py-3 text-xs leading-relaxed ${VARIANT_STYLES[variant]} ${className}`}
     >
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
-        <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <Icon
+          className={`mt-0.5 h-4 w-4 shrink-0 ${
+            variant === 'critical' ? '' : 'text-[var(--icon-accent)]'
+          }`}
+          aria-hidden="true"
+        />
         <div className="min-w-0">
           {title && <p className="font-semibold">{title}</p>}
           <div className="text-text-primary/90">{children}</div>

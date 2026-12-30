@@ -9,6 +9,7 @@ import { ProvenanceBadge } from '../components/soil/ProvenanceBadge';
 import { Badge } from '../components/ui/Badge';
 import { Banner } from '../components/ui/Banner';
 import { Card } from '../components/ui/Card';
+import { InteractiveSurface } from '../components/ui/InteractiveSurface';
 
 export function DeviceInfoPage() {
   return (
@@ -179,7 +180,7 @@ export function DeviceInfoPage() {
       <Card
         title="Proposed Hardware vs. Implemented Simulation"
         subtitle="Clear boundary between physical prototyping plans and this software release"
-        action={<Layers className="h-4 w-4 text-text-muted" aria-hidden="true" />}
+        action={<Layers className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />}
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -248,7 +249,7 @@ export function DeviceInfoPage() {
           className="lg:col-span-5"
           title={PROPOSED_MCU_SPEC.name}
           subtitle="Edge processing and offline-first telemetry"
-          action={<Cpu className="h-4 w-4 text-text-muted" aria-hidden="true" />}
+          action={<Cpu className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />}
         >
           <p className="text-xs leading-relaxed text-text-secondary">
             {PROPOSED_MCU_SPEC.summary}
@@ -264,21 +265,21 @@ export function DeviceInfoPage() {
           className="lg:col-span-7"
           title="Future Hardware Integration Flow"
           subtitle="How a physical ESP32 unit plugs into the existing SOILSYNC data model"
-          action={<Radio className="h-4 w-4 text-text-muted" aria-hidden="true" />}
+          action={<Radio className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />}
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {DATA_COLLECTION_FLOW.map((item) => (
-              <div
+              <InteractiveSurface
                 key={item.step}
                 className="rounded-lg border border-border-subtle bg-surface-muted/35 p-3 text-xs"
               >
-                <Badge variant="info" className="mb-1.5">
+                <Badge variant="info" className="relative z-[2] mb-1.5">
                   {item.step}
                 </Badge>
-                <p className="leading-relaxed text-text-secondary">
+                <p className="relative z-[2] leading-relaxed text-text-secondary">
                   {item.detail}
                 </p>
-              </div>
+              </InteractiveSurface>
             ))}
           </div>
         </Card>

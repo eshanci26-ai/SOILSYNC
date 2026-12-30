@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Sidebar } from './Sidebar';
-import { TopHeader, type FieldSummaryOption } from './TopHeader';
 import type { AppView } from '../../types/settings';
+import { CursorLens } from '../ui/CursorLens';
+import { RevealNavDrawer } from './RevealNavDrawer';
+import { TopHeader, type FieldSummaryOption } from './TopHeader';
 
 interface AppShellProps {
   activeView: AppView;
@@ -26,19 +27,25 @@ export function AppShell({
   activeAlertCount = 0,
   children,
 }: AppShellProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [revealNavOpen, setRevealNavOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen bg-canvas text-text-primary">
-      <Sidebar
+      <CursorLens />
+
+      <RevealNavDrawer
+        open={revealNavOpen}
         activeView={activeView}
-        onSelectView={onSelectView}
         activeAlertCount={activeAlertCount}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
+        onSelectView={onSelectView}
+        onClose={() => setRevealNavOpen(false)}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        className={`flex min-w-0 flex-1 flex-col transition-[filter,opacity] duration-300 ${
+          revealNavOpen ? 'pointer-events-none opacity-65 blur-[2px]' : ''
+        }`}
+      >
         <TopHeader
           viewTitle={viewTitle}
           fields={fields}
@@ -47,7 +54,7 @@ export function AppShell({
           simulationStatus={simulationStatus}
           activeAlertCount={activeAlertCount}
           onNavigate={onSelectView}
-          onOpenMobileMenu={() => setMobileOpen(true)}
+          onOpenRevealNav={() => setRevealNavOpen(true)}
         />
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">

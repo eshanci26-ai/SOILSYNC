@@ -16,7 +16,7 @@ interface TopHeaderProps {
   simulationStatus?: 'idle' | 'sampling' | 'paused';
   activeAlertCount?: number;
   onNavigate: (view: AppView) => void;
-  onOpenMobileMenu: () => void;
+  onOpenRevealNav: () => void;
 }
 
 export function TopHeader({
@@ -27,7 +27,7 @@ export function TopHeader({
   simulationStatus = 'idle',
   activeAlertCount = 0,
   onNavigate,
-  onOpenMobileMenu,
+  onOpenRevealNav,
 }: TopHeaderProps) {
   const simLabel =
     simulationStatus === 'sampling'
@@ -44,11 +44,11 @@ export function TopHeader({
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
-          onClick={onOpenMobileMenu}
+          onClick={onOpenRevealNav}
           aria-label="Open navigation menu"
-          className="rounded-lg border border-border-subtle p-1.5 text-text-secondary hover:bg-surface-muted lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface-muted/50 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Menu className="h-4 w-4" />
+          <Menu className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />
         </button>
         <div className="min-w-0">
           <h1 className="truncate text-base font-semibold tracking-tight text-text-primary sm:text-lg">
@@ -79,7 +79,7 @@ export function TopHeader({
         )}
 
         <Badge variant={simVariant} className="hidden md:inline-flex">
-          <Radio className="h-3 w-3" aria-hidden="true" />
+          <Radio className="h-3 w-3 text-[var(--icon-accent)]" aria-hidden="true" />
           <span>{simLabel}</span>
         </Badge>
 
@@ -89,7 +89,7 @@ export function TopHeader({
           aria-label={`Alerts (${activeAlertCount} active)`}
           className="relative inline-flex items-center justify-center rounded-lg border border-border-subtle bg-surface-muted/70 p-1.5 text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Bell className="h-4 w-4" aria-hidden="true" />
+          <Bell className="h-4 w-4 text-[var(--icon-accent)]" aria-hidden="true" />
           {activeAlertCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--status-critical)] px-1 text-[10px] font-semibold text-white tabular-nums">
               {activeAlertCount}
